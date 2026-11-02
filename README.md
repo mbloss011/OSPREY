@@ -21,6 +21,14 @@ python3 -m osprey.cli charter-check https://example.com --charter charter.exampl
 python3 -m unittest discover -s tests -v
 ```
 
+## What v0.2 adds (17 skills, 13 tool modules, 16 tests)
+- Password-spray detection, bot-swarm probing detection, API enumeration/token-abuse detection
+- Secure uploads, exposed-file audit, session hardening, dependency audit, own-log analysis
+- Backup verification, brand-impersonation watch, full incident-response playbooks
+- CLI: `upload-check`, `spray-check` alongside `doctor`, `charter-check`, `webshell-scan`
+- Honest limit: this is broad defence-in-depth for your own sites, not a guarantee
+  against every attack. Every check still requires a signed charter enrolment.
+
 ## What v0.1 does
 - Charter enrolment + refusal of non-enrolled targets
 - Security-header check, stray upload-form finder, Magento CVE-2026-75650 check

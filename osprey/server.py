@@ -17,7 +17,7 @@ def make_handler(cfg: Config, charter=None):
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
         def do_GET(self):
-            if self.path == "/health": return self._send(200, {"status": "ok", "version": "0.1.0"})
+            if self.path == "/health": return self._send(200, {"status": "ok", "version": "0.2.0"})
             if self.path == "/roles": return self._send(200, {"roles": ROLES})
             return self._send(404, {"detail": "not found"})
         def do_POST(self):

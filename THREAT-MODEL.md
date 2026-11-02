@@ -23,3 +23,24 @@ Source threats (Oct 2026 reporting, Trend Micro / NorForge / Microsoft):
 - No scanning, probing, or exploitation of any host not in a signed charter.
 - No auto A4 action. No offensive action against a third party, ever — including "retaliation" against an attacker.
 - The LLM proposes; OPA-style guardrails + human approval dispose. Kill switch stops all new actions.
+
+## v0.2 additions (broad coverage, same enrolled-only rule)
+| Attack step | OSPREY v0.2 defence |
+|---|---|
+| WordPress brute force / xmlrpc / REST enumeration | harden-wordpress skill: rate-limit + MFA, xmlrpc lockdown, enumeration blocks |
+| Password spraying (ARTEX) | detect-password-spray: per-IP + distributed spray signals, lockout/MFA proposals |
+| Bot / AI-agent swarm probing | detect-bot-swarm: rate + 404-probing signals, tarpit/rate-limit proposals |
+| Uploaded web shells | secure-uploads: allowlist, size cap, storage outside webroot, never execute |
+| Exposed .env / .git / backups / phpinfo | audit-exposed-files: own-inventory check, remove-or-deny, rotate leaked secrets |
+| Session-store takeover / PHP object chains | harden-sessions: secure/httponly/SameSite, authed stores, no object serialisation |
+| Vulnerable / EOL dependencies | audit-dependencies: own lockfile inventory, patch-from-advisory in the lab |
+| Injection / traversal in logs | analyze-own-logs: read-only pattern triage over your own logs |
+| Ransomware / loss with no restore | verify-backups: manifest + hash + age + isolated test restore |
+| API enumeration / token abuse | defend-api-abuse: per-token limits, authz audit, token rotation |
+| Fake login pages for your brand | brand-impersonation-watch: takedown/report proposals only, no retaliation |
+| Any incident, end to end | incident-response: contain (A1) -> preserve -> eradicate (approved) -> recover, all audited |
+
+Honest scope note: "protect from everything" is a direction, not a guarantee.
+No single tool stops every attack. OSPREY raises the cost at every step an
+attacker must take on YOUR site — recon, validation, foothold, persistence,
+exfiltration — and it refuses to become an attacker itself to do it.

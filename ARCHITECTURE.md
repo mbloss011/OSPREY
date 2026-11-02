@@ -21,3 +21,12 @@ v0.1 ships: charter, config, LLM adapter + mock, A0-A4, audit ledger, kill switc
 exposed-panel check, webshell patterns), integrity diff, secret scan, loopback API,
 CLI, 5 skills, 11 tests. No network scanning, no XDP, no NATS — those are Phase 2
 (Go edge agent + JetStream backbone, ported as a fresh implementation, not a copy).
+
+## v0.2 (2026-11-02)
+- 10 new tool modules: auth_spray, bot_swarm, uploads, exposure, sessions,
+  logs, backup, api_abuse, brand, incident. All pure functions over data
+  you already own (your logs, your inventory, your config as data).
+- 12 new skills, 17 total. CLI adds upload-check and spray-check.
+- Tests: 16 total (11 v0.1 + 5 v0.2 groups), all passing. Version 0.2.0.
+- Still no live scanning of arbitrary hosts, no XDP, no NATS — those stay
+  Phase 2, and the enrolled-only charter still gates every check.
