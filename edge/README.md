@@ -27,6 +27,7 @@ into A0/A1 proposals for the decision engine — it never blocks by itself.
 ## What is NOT verified here
 The C program was **not compiled in the sandbox** — no clang, Go,
 bpftool, or libbpf headers there, and no /sys/fs/bpf. Compile it on the
-target host and run the CI job (`.github/workflows/ci.yml` installs the
-toolchain) before attaching it to a live interface. Start in monitor
-mode, watch the events for a day, and only then consider enforce mode.
+target host (`make -C edge` after installing clang + libbpf-dev) before
+attaching it to a live interface. Start in monitor mode, watch the
+events for a day, and only then consider enforce mode. (The CI workflow
+file is local-only in v0.3 — the GitHub App cannot push workflow files.)
