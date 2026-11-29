@@ -21,6 +21,12 @@ python3 -m osprey.cli charter-check https://example.com --charter charter.exampl
 python3 -m unittest discover -s tests -v
 ```
 
+## What v0.3 adds (19 skills, 26 tests) — robustness + XDP realtime
+- Hardened everywhere bad input used to crash: charter, config, audit ledger, server, LLM, CLI, and tools now fail cleanly with a message and an exit code, not a traceback.
+- Server: threading, 64 KiB body cap, constant-time token compare, per-IP rate limit, `/version`.
+- BPF/XDP realtime detection + monitoring: kernel program in `edge/bpf/` (monitor-first), the same logic in testable Python (`osprey/tools/xdp_monitor.py`), `osprey xdp-monitor` CLI, systemd unit, and skills `monitor-xdp-edge` / `detect-port-scan`. The C program was not compiled in the sandbox (no clang/libbpf there) — CI compiles it; start in monitor mode on the target host.
+- CI (Python 3.11/3.12 + XDP compile), SECURITY.md, CHANGELOG.md.
+
 ## What v0.2 adds (17 skills, 13 tool modules, 16 tests)
 - Password-spray detection, bot-swarm probing detection, API enumeration/token-abuse detection
 - Secure uploads, exposed-file audit, session hardening, dependency audit, own-log analysis

@@ -12,7 +12,10 @@ def inventory(docroot: str | Path) -> dict[str, str]:
     out = {}
     for p in sorted(Path(docroot).rglob("*")):
         if p.is_file():
-            out[str(p.relative_to(docroot))] = hashlib.sha256(p.read_bytes()).hexdigest()
+            try:
+                out[str(p.relative_to(docroot))] = hashlib.sha256(p.read_bytes()).hexdigest()
+            except OSError:
+                continue  # unreadable file: skip rather than crash the inventory
     return out
 
 def diff_inventories(old: dict, new: dict) -> dict:

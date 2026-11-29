@@ -1,0 +1,12 @@
+[Unit]
+Description=OSPREY XDP realtime monitor (userspace, enrolled hosts only)
+After=network.target
+[Service]
+Type=simple
+User=osprey
+ExecStart=/usr/local/bin/osprey xdp-monitor --window 60 --syn-threshold 100 --port-scan-threshold 20
+Restart=on-failure
+RestartSec=5
+# Kill switch: touch /etc/osprey/DISARM and the monitor stops alerting.
+[Install]
+WantedBy=multi-user.target

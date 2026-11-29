@@ -22,7 +22,9 @@ def validate_upload(filename: str, size_bytes: int, max_bytes: int = 10 * 1024 *
         issues.append("extension_not_allowlisted")
     if len(parts) > 2 and parts[-2] in EXECUTABLE:
         issues.append("double_extension_review")
-    if size_bytes > max_bytes:
+    if not isinstance(size_bytes, int) or size_bytes < 0:
+        issues.append("invalid_size")
+    elif size_bytes > max_bytes:
         issues.append("over_size_cap")
     if "/" in filename or "\\" in filename or filename.startswith("."):
         issues.append("path_traversal_or_hidden_name")

@@ -9,8 +9,8 @@ from collections import Counter, defaultdict
 def analyze_api(requests, enum_threshold=50):
     per_token_ips = defaultdict(set); per_token_404 = Counter(); per_token_ids = defaultdict(set)
     for r in requests:
-        tok = r.get("token", "-")
-        per_token_ips[tok].add(r["ip"])
+        tok = r.get("token") or "-"
+        per_token_ips[tok].add(r.get("ip") or "?")
         if r.get("status") in (403, 404):
             per_token_404[tok] += 1
         if r.get("object_id"):

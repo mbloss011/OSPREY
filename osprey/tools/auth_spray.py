@@ -13,11 +13,12 @@ def detect_spray(events, fail_threshold=20, user_ip_threshold=5):
     per_ip_fail, per_ip_ok = Counter(), Counter()
     user_ips = defaultdict(set)
     for e in events:
+        ip, user = e.get("ip") or "?", e.get("user") or "?"
         if e.get("success"):
-            per_ip_ok[e["ip"]] += 1
+            per_ip_ok[ip] += 1
         else:
-            per_ip_fail[e["ip"]] += 1
-            user_ips[e["user"]].add(e["ip"])
+            per_ip_fail[ip] += 1
+            user_ips[user].add(ip)
     ip_hits = [{"ip": ip, "failures": n, "successes": per_ip_ok[ip]}
                for ip, n in per_ip_fail.items() if n >= fail_threshold]
     user_hits = [{"user": u, "distinct_ips": len(ips)}

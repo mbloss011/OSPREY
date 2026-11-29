@@ -30,3 +30,7 @@ CLI, 5 skills, 11 tests. No network scanning, no XDP, no NATS — those are Phas
 - Tests: 16 total (11 v0.1 + 5 v0.2 groups), all passing. Version 0.2.0.
 - Still no live scanning of arbitrary hosts, no XDP, no NATS — those stay
   Phase 2, and the enrolled-only charter still gates every check.
+
+## v0.3 (2026-11-28)
+- Robustness pass: typed errors (osprey/errors.py), logging, config/charter/audit/server/LLM/CLI/tool hardening, 26 tests.
+- XDP edge: edge/bpf/xdp_osprey.c + osprey/tools/xdp_monitor.py (mirrored logic) + edge/loader.py + edge/deploy/osprey-xdp.service. Monitor-first; enforce is opt-in A2.

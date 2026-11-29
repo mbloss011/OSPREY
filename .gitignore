@@ -3,3 +3,4 @@ __pycache__/
 .env
 .osprey/
 *.jsonl
+edge/xdp_osprey.o

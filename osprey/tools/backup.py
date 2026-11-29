@@ -13,7 +13,7 @@ def verify_backup(manifest: dict, inventory: dict, max_age_days: int = 7):
             missing.append(path)
         elif inv["sha256"] != h:
             changed.append(path)
-        elif inv.get("age_days", 0) > max_age_days:
+        elif isinstance(inv, dict) and inv.get("age_days", 0) > max_age_days:
             stale.append(path)
     return {"ok": not (missing or changed), "missing": missing,
             "changed": changed, "stale_over_days": stale,

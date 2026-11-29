@@ -12,10 +12,11 @@ from collections import Counter, defaultdict
 def analyze_requests(requests, rate_threshold=100, probe_threshold=20):
     per_ip = Counter(); per_ip_404 = defaultdict(set); per_ip_paths = defaultdict(set)
     for r in requests:
-        per_ip[r["ip"]] += 1
-        per_ip_paths[r["ip"]].add(r["path"])
+        ip, path = r.get("ip") or "?", r.get("path") or "/"
+        per_ip[ip] += 1
+        per_ip_paths[ip].add(path)
         if r.get("status") == 404:
-            per_ip_404[r["ip"]].add(r["path"])
+            per_ip_404[ip].add(path)
     probing = [{"ip": ip, "requests": per_ip[ip], "distinct_404_paths": len(paths)}
                for ip, paths in per_ip_404.items()
                if per_ip[ip] >= rate_threshold or len(paths) >= probe_threshold]
