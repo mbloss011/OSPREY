@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/osprey-logo.png" alt="OSPREY" width="300"></p>
+
 # OSPREY
 
 A defensive web-shield agent, rebuilt from scratch. CADENCE is the guide for how

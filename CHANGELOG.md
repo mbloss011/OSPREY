@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 — 2026-11-28: Logo
+- OSPREY eagle logo added to the README (`brand/osprey-logo.png`, 1128x944, the same mark used on matthewbloss.com). No code changes.
+
 ## 0.3.0 — 2026-11-28: Robustness + BPF/XDP realtime detection
 - Hardened charter (urllib parsing, duplicate/invalid host checks, warnings for missing docroots), config (bad env values rejected, loopback enforced), audit ledger (corrupt lines fail verification instead of crashing), kill switch (thread-safe), LLM (transport errors wrapped), server (threading, 64 KiB body cap, constant-time token compare, 400s for bad JSON, per-IP rate limit, /version), CLI (clean errors, no tracebacks for bad input), tools (missing keys / negative sizes / unreadable files tolerated).
 - BPF/XDP realtime detection: `edge/bpf/xdp_osprey.c` (monitor-first, ringbuf events, SYN flood / port scan / rate burst / sensitive ports), `osprey/tools/xdp_monitor.py` (same logic, testable in Python), `edge/loader.py`, `edge/deploy/osprey-xdp.service`, `osprey xdp-monitor` CLI, skills `monitor-xdp-edge` and `detect-port-scan`.

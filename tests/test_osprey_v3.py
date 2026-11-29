@@ -116,3 +116,13 @@ class TestServer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestLogo(unittest.TestCase):
+    def test_readme_references_logo_and_file_is_png(self):
+        root = Path(__file__).resolve().parents[1]
+        readme = (root / "README.md").read_text()
+        self.assertIn("brand/osprey-logo.png", readme)
+        logo = root / "brand" / "osprey-logo.png"
+        self.assertTrue(logo.is_file())
+        self.assertEqual(logo.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertGreater(logo.stat().st_size, 100_000)
